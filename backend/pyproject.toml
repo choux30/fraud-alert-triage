@@ -1,0 +1,17 @@
+[project]
+name = "tripwire-triage"
+version = "1.0.0"
+requires-python = ">=3.12"
+dependencies = [
+ "fastapi==0.141.1","uvicorn==0.52.1","psycopg[binary]==3.3.11","alembic==1.20.1",
+ "scikit-learn==1.8.0","numpy==2.3.5","cryptography>=44","matplotlib==3.10.8"
+]
+[project.optional-dependencies]
+dev = ["pytest>=8","httpx","ruff","mypy"]
+[tool.setuptools.packages.find]
+include = ["app*"]
+[tool.pytest.ini_options]
+pythonpath = ["."]
+[tool.mypy]
+ignore_missing_imports = true
+check_untyped_defs = true

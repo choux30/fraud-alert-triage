@@ -1,0 +1,1 @@
+Tripwire uses synthetic transactions only and ranks alerts for human analysts. It never blocks a transaction, freezes an account, declines a customer, or moves money. Humans make every decision about a real account. A real service would need an appeal process that this demo does not provide.
