@@ -154,3 +154,24 @@ def test_constraints(database):
     for column in ("post_shift", "burden"):
         with pytest.raises(psycopg.errors.CheckViolation), c.transaction():
             c.execute(f"UPDATE model_versions SET {column}=null WHERE status='serving'")
+
+
+def test_sample_provenance(database):
+    from app.core.alerts import queue
+    from app.core.policy import Policy
+
+    c = database
+    x = Tx(1, 1, 0, 1000, 0, 0, 1, 1)
+    q = queue(1, [x], store.model_for(c), Policy(1, 0.5))
+    assert store.persist(c, q)
+    k = q["cases"][0]["id"]
+    assert (
+        store.decide(c, k, "legitimate", "Baseline checked")["provenance"]
+        == "exploration"
+    )
+    assert (
+        c.execute(
+            "SELECT provenance FROM dispositions WHERE case_id=%s", (k,)
+        ).fetchone()[0]
+        == "exploration"
+    )

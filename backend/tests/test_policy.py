@@ -50,3 +50,25 @@ def test_model(v, tmp_path):
     (tmp_path / f"{v}.json").write_text(json.dumps(data))
     with pytest.raises(ValueError):
         load(tmp_path, v)
+
+
+def test_reason_templates():
+    from app.core.features import FeatureVector
+
+    v = compute_features(stream[-1], stream)
+    for index in range(1, 18):
+        impact = np.eye(18)[index]
+        r = reasons(stream[-1], v, [], impact)[0]
+        assert r["code"] == FeatureVector._fields[index]
+        assert any(char.isdigit() for char in r["text"])
+        assert "fraud detected" not in r["text"].lower()
+
+
+def test_rule_overlap():
+    s = np.array([0.9, 0.8, 0.7, 0.1])
+    a = np.ones(4)
+    enabled = select(s, a, np.array([True, False, False, True]), 1, Policy(3, 0))
+    assert enabled.ids == [0, 3, 1] and enabled.sources == ["both", "rule", "model"]
+    off = select(s, a, np.zeros(4, dtype=bool), 1, Policy(3, 0, rules=()))
+    assert off.ids == [0, 1, 2] and off.sources == ["model"] * 3
+    assert set(enabled.ids) - set(off.ids) == {3}

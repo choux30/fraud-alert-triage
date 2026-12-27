@@ -103,11 +103,11 @@ def generate(
         channels = r.choice(3, k, p=[0.54, 0.31, 0.15])
         devices = i * 10 + (r.random(k) < (0.21 if i % 3 else 0)).astype(int)
         cells = cell + np.where(r.random(k) < 0.035, r.integers(1, 20, k), 0)
-        for t, a, c, h, d, l in zip(
+        for t, a, c, h, d, location in zip(
             times, amounts, cats_used, channels, devices, cells
         ):
             rows.append(
-                (int(t), i, int(a), int(c), int(h), int(d), int(l), "normal", 0)
+                (int(t), i, int(a), int(c), int(h), int(d), int(location), "normal", 0)
             )
     target = len(rows) * 0.004 / 0.996
     for p in PATTERNS:
@@ -168,8 +168,8 @@ def generate(
             count += len(factors)
     rows.sort()
     tx = [
-        Tx(idx, i, t, a, c, h, d, l)
-        for idx, (t, i, a, c, h, d, l, _, _) in enumerate(rows, 1)
+        Tx(idx, i, t, a, c, h, d, location)
+        for idx, (t, i, a, c, h, d, location, _, _) in enumerate(rows, 1)
     ]
     labels = [Truth(idx, p != "normal", p, v) for idx, (*_, p, v) in enumerate(rows, 1)]
     return accounts, tx, labels
