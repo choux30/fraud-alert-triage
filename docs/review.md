@@ -13,4 +13,4 @@
 4. Open Blind spots. Explain how zero observed cases can coexist with 213 missed events and why the estimate changed after one sample hit.
 5. Open Burden and compare new accounts and night owls. Discuss why a team would need independent dispute data, appeals, human quality audits and shadow evaluation before considering real use.
 
-The README, bullet wording, publication, hosting and pinning remain subject to owner review. No résumé has been changed.
+The résumé bullets are drafts. The demo runs offline.

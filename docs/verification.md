@@ -18,7 +18,7 @@ The 70 golden cases are five spend levels for each of 14 hand-designed scenario 
 
 ## Pending checks
 
-Docker Compose startup was not run because the local execution environment had no Docker engine. The services were exercised directly. The three-job GitHub Actions workflow has not run on a remote commit. No hosted demo or public repository was created. Manual VoiceOver, physical iPhone, 200% zoom and independent customer-language review remain pending. Automated scans cannot establish complete accessibility.
+Docker Compose startup was not run because the local execution environment had no Docker engine. The services were exercised directly. The [GitHub Actions runs](https://github.com/choux30/fraud-alert-triage/actions/workflows/ci.yml) show the status for each commit. The browser job uses Ubuntu 24.04 because the pinned Playwright release could not install Chromium on the Ubuntu 26.04 runner. The demo remains offline. Manual VoiceOver, physical iPhone, 200% zoom and independent customer-language review remain pending. Automated scans cannot establish complete accessibility.
 
 ## Repeat the checks
 
@@ -43,4 +43,4 @@ Without DATABASE_URL the database tests skip. The GitHub workflow supplies a ded
 
 ## Repository record
 
-The archive includes the source, signed numeric model releases, a report with all weekly counts and policy cutoffs, the complete offline HTML, two README charts, tests, the CI workflow and a six-commit local Git history in a separate bundle. The bundle contains source history only. To recreate the local Git checkout from the extracted archive, run `git clone tripwire-history.bundle tripwire-checkout` in the outer directory. The regular source directory works without Git. Commits group the features by build phase. Verification reflects the final combined build, not a CI run for each intermediate commit.
+The original review archive includes the source, signed numeric model releases, a report with all weekly counts and policy cutoffs, the complete offline HTML, two README charts, tests, the CI workflow and a six-commit local Git history in a separate bundle. The bundle contains source history only. To recreate the local Git checkout from the extracted archive, run `git clone tripwire-history.bundle tripwire-checkout` in the outer directory. The regular source directory works without Git. Commits group the features by build phase. Verification reflects the final combined build, not a CI run for each intermediate commit.
