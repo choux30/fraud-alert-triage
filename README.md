@@ -2,6 +2,8 @@ Tripwire uses synthetic transactions only and ranks alerts for human analysts. I
 
 # Tripwire | Fraud alert triage
 
+**[Live demo](https://tripwire.kaseymerschoff.com/)** · Offline replay of saved synthetic results; the full service runs locally.
+
 An analyst has 200 review slots per day. A fraud pattern changes on day 110. Most payments never get a label. Which cases should the analyst open, and how can the team tell what the ranking misses?
 
 **Start with [Tripwire.html](Tripwire.html).** Download the file and open it in a browser. Choose account 1942 on day 174. One decision covers nine alerts. Try changing the review budget, then compare the random sample with the hidden labels. The offline demo works without a server, uses no credentials and resets on reload.
